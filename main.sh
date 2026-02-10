@@ -51,7 +51,7 @@ install_dependencies() {
 
 serial_monitor() {
   local baud_rate=$(gum input --placeholder "Baud Rate")
-  arduino-cli monitor -p $SERIAL_PORT -b $FQBN_SELECTED --config $baud_rate
+  arduino-cli monitor -p "$SERIAL_PORT" -b "$FQBN_SELECTED" --config "$baud_rate"
   trap 'gum confirm "Return to Homepage ?" && main || exit' SIGINT
 
   echo "Press Ctrl+C again"
@@ -239,10 +239,10 @@ upload_code() {
 
   case $booltoader_old_new in
   "New Bootloader")
-    arduino-cli upload --fqbn $FQBN_SELECTED -p $SERIAL_PORT $sketch_file
+    arduino-cli upload --fqbn "$FQBN_SELECTED" -p "$SERIAL_PORT" "$sketch_file"
     ;;
   "Old Bootloader")
-    arduino-cli upload --fqbn "${FQBN_SELECTED}:cpu=atmega328old" -p $SERIAL_PORT $sketch_file
+    arduino-cli upload --fqbn "${FQBN_SELECTED}:cpu=atmega328old" -p "$SERIAL_PORT" "$sketch_file"
     ;;
   *)
     echo "Invalid Option"
@@ -259,7 +259,7 @@ upload_code() {
 compile_code() {
   echo "Select file to be compiled"
   #local file_c=$(gum file --height 5)
-  gum spin --spinner moon --title "Compiling for $BOARD_NAME" -- arduino-cli compile --fqbn $FQBN_SELECTED $sketch_file -v
+  gum spin --spinner moon --title "Compiling for $BOARD_NAME" -- arduino-cli compile --fqbn "$FQBN_SELECTED" "$sketch_file" -v
   echo "Compiled Sketch at path"
   gum style --foreground 47 $sketch_file
 
